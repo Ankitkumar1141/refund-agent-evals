@@ -1,0 +1,27 @@
+[project]
+name = "refund-agent-evals"
+version = "0.1.0"
+description = "Evaluate a LangChain refund support agent with DeepEval: trace tool calls and score answers and behavior across seven metrics."
+readme = "README.md"
+authors = [
+    { name = "Ankit Kumar", email = "ankit.aiml625@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "python-dotenv>=1", "streamlit>=1.45", "pydantic>=2", "langgraph>=1",
+    "deepeval[inspect]>=4.2.8",
+    "langchain>=1.4.4",
+    "langchain-openai>=1.7.0",
+    "portalocker[win32]>=4.4.0",
+]
+
+[project.scripts]
+refund-agent-evals = "evaluations.eval_all:main"
+
+[build-system]
+requires = ["uv_build>=0.11,<0.12"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+module-name = ["agent", "evaluations"]
